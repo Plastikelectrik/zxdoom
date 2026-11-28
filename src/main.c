@@ -1,5 +1,5 @@
 /*
- * ZX DOOM v1.0 - a DOOM-style raycaster for the ZX Spectrum 128K (runs on 48K too).
+ * ZX DOOM v1.1 - a DOOM-style raycaster for the ZX Spectrum 128K (runs on 48K too).
  * Copyright (C) 2026 Plastikelectrik
  *
  * This program is free software: you can redistribute it and/or modify it
@@ -106,7 +106,7 @@ unsigned int cw_zp, cw_dst;
 int fm_a, fm_b;
 const unsigned char *ov_p, *ov_m;
 unsigned char ov_y0, ov_rows;
-unsigned char patset[64];        /* wall dither patterns [shade off][column parity][8] */
+unsigned char patset[128];       /* wall dither patterns [fog*2+side][column parity][8] */
 unsigned char sprset[128];       /* sprite dither patterns [shade off][column parity][16] */
 unsigned char gun_cov[80];       /* which 8x8 cells each weapon covers (colour) */
 unsigned char flash_cov[64];
@@ -147,6 +147,16 @@ int last_h, last_a, last_k, last_f, last_w;
 
 /* nibble dither patterns for 4 shades, two row parities */
 const unsigned char nib[8] = { 0x0, 0x0, 0x8, 0x2, 0xA, 0x5, 0xF, 0xF };
+/* 8 density levels over a 4x2 pixel cell (ordered dither), [level][row parity] */
+const unsigned char lev2[18] = { 0x0,0x0, 0x8,0x0, 0x8,0x2, 0xA,0x2, 0xA,0x8, 0xA,0xA,
+                                 0xE,0xA, 0xE,0xB, 0xF,0xF };
+/* wall texel shade 0..3 -> density, per fog level (0 near .. 3 far) and side.
+   Far walls lose contrast towards mid grey instead of fading to black. */
+const unsigned char wlev[32] = {
+    1,3,5,8,  1,2,4,6,      /* fog 0: side x, side y */
+    2,3,5,7,  1,3,4,5,      /* fog 1 */
+    3,4,5,6,  2,3,4,5,      /* fog 2 */
+    3,4,4,5,  2,3,3,4 };    /* fog 3 */
 /* fire heat -> attribute ink colour (bit 3 = bright) */
 const unsigned char fire_col[6] = { 0, 2, 10, 6, 14, 15 };
 
@@ -701,16 +711,20 @@ void build_patterns(void)
     unsigned char off, cp, p, t, n, w, y, x;
     signed char sh;
     const unsigned char *m;
-    for (off = 0; off < 4; off++)
+    for (off = 0; off < 8; off++)
         for (cp = 0; cp < 2; cp++)
             for (p = 0; p < 2; p++)
                 for (t = 0; t < 4; t++) {
-                    sh = (signed char)t - (signed char)off;
-                    if (sh < 0) sh = 0;
-                    n = nib[(sh << 1) | p];
+                    n = lev2[(wlev[(off << 2) + t] << 1) | p];
                     if (!cp) n <<= 4;
                     patset[(off << 4) + (cp << 3) + (p << 2) + t] = n;
-                    sprset[(off << 5) + (cp << 4) + (p << 3) + t + 1] = n;
+                    if (off < 4) {
+                        sh = (signed char)t - (signed char)off;
+                        if (sh < 0) sh = 0;
+                        n = nib[(sh << 1) | p];
+                        if (!cp) n <<= 4;
+                        sprset[(off << 5) + (cp << 4) + (p << 3) + t + 1] = n;
+                    }
                 }
     for (w = 0; w < 2; w++) {
         m = w ? gun1_msk : gun0_msk;
@@ -733,16 +747,12 @@ void build_tables(void)
     unsigned int i;
     for (y = 0; y < VIEW_H; y++) {
         ROWTAB[y] = scr_line(y);
-        /* ceiling: black. floor: dither getting denser towards the player */
-        v = 0;
-        if (y >= 64) {
-            b = (y - 64) >> 4;
-            if (b == 0) v = (y & 3) == 0 ? 0x88 : 0;
-            else if (b == 1) v = (y & 1) ? 0x22 : 0;
-            else if (b == 2) v = (y & 1) ? 0x22 : 0x88;
-            else v = (y & 1) ? 0xAA : 0x44;
-        }
-        ROWVAL[y] = v;
+        /* ceiling and floor: sparse dither, denser away from the horizon */
+        if (y < 64) b = y < 20 ? 2 : y < 44 ? 1 : 0;
+        else b = y < 80 ? 0 : y < 104 ? 1 : 2;
+        v = lev2[(b << 1) | (y & 1)];
+        if (b == 1 && (y & 2)) v = 0;          /* half of level 1: very faint */
+        ROWVAL[y] = v | (v << 4);
     }
     for (i = 0; i < 256; i++) RNDTAB[i] = random8();
     build_patterns();
@@ -765,7 +775,7 @@ void hud_frame(void)
     print(25, 17, "AMMO", 0x42);
     print(1, 20, "KILLS", 0x42);
     print(25, 20, "ARMS", 0x42);
-    print(8, 22, "ZX DOOM V1.0 E1M1", 0x05);
+    print(8, 22, "ZX DOOM V1.1 E1M1", 0x05);
     for (i = 0; i < 32; i++) {
         *(unsigned char *)(scr_line(185) + i) = 0x55;
         ATTR[23 * 32 + i] = 0x02;
@@ -1397,17 +1407,17 @@ rw_kd:
     ldi
     ldi
     ; ---- distance shading -> dither pattern set
-    ld   a,(_r_perp+1)       ; one shade level per 8 cells, plus 1 for y-facing walls
+    ld   a,(_r_perp+1)       ; fog level = cells / 4, max 3
     srl  a
     srl  a
-    srl  a
-    ld   b,a
-    ld   a,(_r_side)
-    add  a,b
-    cp   3
+    cp   4
     jr   c,rw_o1
-    ld   a,2                 ; never fade fully to black
+    ld   a,3
 rw_o1:
+    add  a,a
+    ld   b,a
+    ld   a,(_r_side)         ; y-facing walls use the darker set
+    add  a,b
     ld   b,a
     ld   a,(_r_t)
     cp   5
@@ -1590,6 +1600,29 @@ rw_m:
     or   0x10
     ld   (_dc_par),a
     call _drawwall
+    ; ---- solid top and bottom edge lines (skipped when the wall fills the view)
+    ld   a,(_dc_count)
+    cp   128
+    jr   nc,rw_noedge
+    dec  a
+    ld   l,a
+    ld   h,0
+    add  hl,hl
+    add  hl,hl
+    add  hl,hl
+    add  hl,hl
+    add  hl,hl
+    ld   de,(_dc_dest)
+    add  hl,de
+    ld   a,(_dc_mask)
+    ld   b,a
+    or   (hl)
+    ld   (hl),a
+    ex   de,hl
+    ld   a,b
+    or   (hl)
+    ld   (hl),a
+rw_noedge:
     ld   a,(_r_c)
     inc  a
     ld   (_r_c),a
@@ -1661,7 +1694,7 @@ cw_row:
     cp   e
     ld   a,c
     jr   c,cw_put
-    ld   a,0x02
+    ld   a,0x07
 cw_put:
     ld   (hl),a
     ld   a,l

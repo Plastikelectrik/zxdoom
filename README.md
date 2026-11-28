@@ -7,7 +7,7 @@
 **Un shooter 3D al estilo DOOM para el ZX Spectrum 128K / 48K**
 *A DOOM-style 3D shooter for the ZX Spectrum 128K / 48K*
 
-**v1.0 · Ported by PLASTIKELECTRIK · 2026**
+**v1.1 · Ported by PLASTIKELECTRIK · 2026**
 
 ![Platform](https://img.shields.io/badge/platform-ZX%20Spectrum%2048K%20%2F%20128K-red)
 ![CPU](https://img.shields.io/badge/CPU-Z80%20%40%203.5%20MHz-yellow)
@@ -35,7 +35,7 @@ No es una conversión literal del motor de id Software (eso es imposible en 48 K
 
 ## ✨ Características
 
-- 🧱 **Raycaster texturizado** de 64 columnas × 128 líneas, con tramado en 4 tonos y sombreado por distancia.
+- 🧱 **Raycaster texturizado** de 64 columnas × 128 líneas, con tramado ordenado de 8 niveles, niebla por distancia que conserva el contraste, bordes marcados y suelo y techo con degradado.
 - 🎨 **Color por atributos**: cada textura tiene su color, BRIGHT de cerca y apagado de lejos; zombis verdes que se vuelven rojos al caer; fogonazo amarillo; el borde parpadea al disparar y al recibir daño.
 - 🗺️ **Mapa E1M1 de Freedoom** convertido a una rejilla de 64×56 con 29 zombis y el interruptor de salida.
 - 🔫 **Dos armas**: pistola y escopeta (tecla **M** para cambiar).
@@ -103,7 +103,7 @@ Las teclas del teclado están siempre activas junto al joystick elegido, y se pu
 ![Raycasting](docs/img/raycast.png)
 
 1. **Raycasting DDA** en ensamblador con código automodificable: un rayo por cada columna de 4 píxeles.
-2. **Columnas texturizadas** dibujadas por una rutina Z80 que tramará cada téxel según su tono y la distancia.
+2. **Columnas texturizadas** dibujadas por una rutina Z80 que trama cada téxel según su tono y la distancia, y remarca con una línea el borde superior e inferior de cada pared.
 3. **Color**: cada celda de 8×8 toma el color de la pared más cercana (techo, pared o suelo).
 4. **Sprites** con prueba de profundidad por columna, arma superpuesta con máscara, y volcado al vídeo.
 
@@ -116,6 +116,11 @@ La altura de las paredes sale de una tabla precalculada (sin divisiones), y el t
 ### Rendimiento
 
 En un Spectrum real el motor va a **unos 3 fotogramas por segundo** en las zonas abiertas (algo más en pasillos). Es lo que da de sí un Z80 a 3,5 MHz texturizando 8.192 píxeles por frame, y la lógica del juego compensa la velocidad usando el reloj de 50 Hz.
+
+## 📝 Novedades
+
+- **v1.1**: mejor visualización sin perder velocidad. Tramado ordenado de 8 niveles, niebla por distancia que mantiene visibles las paredes lejanas, bordes marcados en las paredes, techo azul y suelo gris con degradado.
+- **v1.0**: primera versión jugable (E1M1).
 
 ## 🛠️ Compilar
 

@@ -22,7 +22,7 @@ def tap_blocks(data):
 def make_tzx(tap, path):
     out = bytearray(b'ZXTape!\x1a\x01\x14')
     # text description block (0x30)
-    desc = b'ZX DOOM v1.0 - ported by Plastikelectrik 2026'
+    desc = b'ZX DOOM v1.1 - ported by Plastikelectrik 2026'
     out += bytes([0x30, len(desc)]) + desc
     for blk in tap_blocks(tap):
         out += bytes([0x10]) + struct.pack('<HH', 1000, len(blk)) + blk

@@ -88,7 +88,7 @@ def build():
                     pix[row * 8 + y][(col + i) * 8 + x] = 1 if g[y] & (0x80 >> x) else 0
             attr[row][col + i] = a
 
-    text(28, 0, 'V1.0', 0x45)
+    text(28, 0, 'V1.1', 0x45)
     text(1, 8, 'PORTED BY PLASTIKELECTRIK 2026', 0x46)
 
     # --- static frame of the fire (rows FIRE_TOP..23), two heat cells per char cell
