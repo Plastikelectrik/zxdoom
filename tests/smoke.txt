@@ -1,0 +1,19 @@
+# headless smoke test: menu, start, walk, turn, shoot, switch weapon
+150
+shot 01_menu
+12 1
+30
+shot 02_start
+60 Q
+shot 03_walk
+12 P
+10
+shot 04_turn
+20 SPACE
+4
+shot 05_fire
+25 M
+10
+25 SPACE
+shot 06_shotgun
+prof clearbuf 4

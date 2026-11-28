@@ -1,0 +1,4 @@
+build/
+*.wad
+__pycache__/
+*.pyc
