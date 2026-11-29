@@ -4,8 +4,7 @@
 
 # ZX DOOM
 
-**Un shooter 3D al estilo DOOM para el ZX Spectrum 128K / 48K**
-*A DOOM-style 3D shooter for the ZX Spectrum 128K / 48K*
+**A DOOM-style 3D shooter for the ZX Spectrum 128K / 48K**
 
 **v1.1 · Ported by PLASTIKELECTRIK · 2026**
 
@@ -14,171 +13,159 @@
 ![Formats](https://img.shields.io/badge/formats-TAP%20%7C%20TZX%20%7C%20Z80-blue)
 ![Built with](https://img.shields.io/badge/built%20with-z88dk%20%2B%20Z80%20asm-orange)
 ![License](https://img.shields.io/badge/license-GPL--3.0-green)
-[![Donate](https://img.shields.io/badge/PayPal-Dona%20%2F%20Donate-00457C?logo=paypal)](https://paypal.me/plastikelectrik)
+[![Donate](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal)](https://paypal.me/plastikelectrik)
 
-[Descargar](#-descargar) · [Cómo jugar](#-cómo-jugar) · [Controles](#-controles) · [Cómo funciona](#-cómo-funciona) · [Compilar](#-compilar) · [Donar](#-apoya-el-proyecto) · [English](#-english)
+[Download](#-download) · [How to play](#-how-to-play) · [Controls](#%EF%B8%8F-controls) · [How it works](#-how-it-works) · [Building](#%EF%B8%8F-building) · [Donate](#-support-the-project)
 
 </div>
 
 ---
 
-## 🔥 Qué es
+## 🔥 What is it
 
-**ZX DOOM** lleva la experiencia de DOOM a un ordenador de 8 bits de 1982: un **motor 3D por raycasting** escrito en C y **ensamblador Z80**, que recorre el primer nivel (E1M1) de **[Freedoom](https://freedoom.github.io/)** (la versión libre de DOOM), con paredes texturizadas, zombis, dos armas, HUD con cara del marine y **color en todo**.
+**ZX DOOM** brings the DOOM experience to a 1982 8-bit home computer: a **raycasting 3D engine** written in C and **Z80 assembly** that plays the first level (E1M1) of **[Freedoom](https://freedoom.github.io/)** (the free version of DOOM), with textured walls, zombies, two weapons, a HUD with the marine's face and **colour everywhere**.
 
-No es una conversión literal del motor de id Software (eso es imposible en 48 KB y 3,5 MHz): es un motor nuevo pensado para el Spectrum que convierte automáticamente mapas, texturas y sprites desde el WAD de Freedoom.
+It is not a literal port of id Software's engine (that is impossible in 48 KB at 3.5 MHz). It is a new engine designed for the Spectrum that automatically converts maps, textures and sprites from the Freedoom WAD.
 
 <div align="center">
-<img src="docs/img/gameplay2.png" width="384" alt="Disparando la pistola">
-<img src="docs/img/gameplay3.png" width="384" alt="Con la escopeta">
+<img src="docs/img/gameplay2.png" width="384" alt="Firing the pistol">
+<img src="docs/img/gameplay3.png" width="384" alt="With the shotgun">
 </div>
 
-## ✨ Características
+## ✨ Features
 
-- 🧱 **Raycaster texturizado** de 64 columnas × 128 líneas, con tramado ordenado de 8 niveles, niebla por distancia que conserva el contraste, bordes marcados y suelo y techo con degradado.
-- 🎨 **Color por atributos**: cada textura tiene su color, BRIGHT de cerca y apagado de lejos; zombis verdes que se vuelven rojos al caer; fogonazo amarillo; el borde parpadea al disparar y al recibir daño.
-- 🗺️ **Mapa E1M1 de Freedoom** convertido a una rejilla de 64×56 con 29 zombis y el interruptor de salida.
-- 🔫 **Dos armas**: pistola y escopeta (tecla **M** para cambiar).
-- 🧟 **IA de enemigos**: te detectan, persiguen, disparan y sufren dolor.
-- 😠 **HUD completo**: salud, munición, muertes, arma y la cara del marine que cambia con la salud.
-- 🔥 **Menú con fuego animado** (el clásico efecto de fuego) detrás de las opciones.
-- 🕹️ **Todos los joysticks**: Kempston, Sinclair 1, Sinclair 2, Cursor/Protek/AGF y Fuller, más **teclado redefinible**.
-- 🔊 **Sonido AY** en 128K y **beeper** en 48K (detección automática), con opción de silenciar.
-- 📼 Pantalla de carga propia y formatos **TAP**, **TZX** y **Z80**.
+- 🧱 **Textured raycaster**, 64 columns × 128 lines, with 8-level ordered dithering, distance fog that keeps contrast, outlined wall edges, and gradient floor and ceiling.
+- 🎨 **Attribute colour**: every texture has its own colour, BRIGHT up close and dim far away; green zombies turn red when they go down; yellow muzzle flash; the border flashes when you fire or take damage.
+- 🗺️ **Freedoom E1M1 map** converted to a 64×56 grid with 29 zombies and the exit switch.
+- 🔫 **Two weapons**: pistol and shotgun (press **M** to switch).
+- 🧟 **Enemy AI**: zombies spot you, chase you, shoot back and react to pain.
+- 😠 **Full HUD**: health, ammo, kills, weapon and the marine's face, which changes with your health.
+- 🔥 **Animated fire menu** (the classic fire effect) behind the options.
+- 🕹️ **Every joystick**: Kempston, Sinclair 1, Sinclair 2, Cursor/Protek/AGF and Fuller, plus **redefinable keys**.
+- 🔊 **AY sound** on 128K and **beeper** on 48K (auto-detected), with a mute option.
+- 📼 Custom loading screen and **TAP**, **TZX** and **Z80** formats.
 
-## 📥 Descargar
+## 📥 Download
 
-| Archivo | Para qué |
+| File | Use it for |
 |---|---|
-| [`release/zxdoom.tap`](release/zxdoom.tap) | El más compatible: cualquier emulador o cargadores tipo DivMMC/esxDOS |
-| [`release/zxdoom.tzx`](release/zxdoom.tzx) | Para reproducir como audio en un Spectrum real (TZXDuino, CASDuino, PlayTZX…) |
-| [`release/zxdoom.z80`](release/zxdoom.z80) | Snapshot instantáneo (arranca sin cargar cinta) |
+| [`release/zxdoom.tap`](release/zxdoom.tap) | Most compatible: any emulator, or DivMMC/esxDOS style loaders |
+| [`release/zxdoom.tzx`](release/zxdoom.tzx) | Playing as audio into a real Spectrum (TZXDuino, CASDuino, PlayTZX…) |
+| [`release/zxdoom.z80`](release/zxdoom.z80) | Instant snapshot (starts without loading from tape) |
 
-## 🎮 Cómo jugar
+## 🎮 How to play
 
-1. Abre `zxdoom.tap` en tu emulador (Fuse, ZEsarUX, SpecEmu, Spectaculator, Retro Virtual Machine…) o en tu sistema.
-2. En un **128K** elige *Tape Loader*; en un **48K** escribe `LOAD ""` y pulsa ENTER.
-3. Verás la pantalla de carga y después el menú con el fuego.
-4. Pulsa **1** o **FUEGO** para empezar. Encuentra el **interruptor de salida verde** para completar el nivel.
+1. Open `zxdoom.tap` in your emulator (Fuse, ZEsarUX, SpecEmu, Spectaculator, Retro Virtual Machine…) or on your system.
+2. On a **128K** choose *Tape Loader*; on a **48K** type `LOAD ""` and press ENTER.
+3. You will see the loading screen, then the fire menu.
+4. Press **1** or **FIRE** to start. Find the **green exit switch** to finish the level.
 
-### Menú
+### Menu
 
-| Tecla | Opción |
+| Key | Option |
 |---|---|
-| **1** | Empezar partida |
-| **2** | Control: Teclado · Kempston · Sinclair 1 · Sinclair 2 · Cursor · Fuller |
-| **3** | Redefinir teclas |
-| **4** | Sonido ON / OFF |
+| **1** | Start game |
+| **2** | Control: Keyboard · Kempston · Sinclair 1 · Sinclair 2 · Cursor · Fuller |
+| **3** | Redefine keys |
+| **4** | Sound ON / OFF |
 
-## ⌨️ Controles
+## ⌨️ Controls
 
-| Acción | Teclado (por defecto) | Sinclair 1 | Sinclair 2 | Cursor | Kempston / Fuller |
+| Action | Keyboard (default) | Sinclair 1 | Sinclair 2 | Cursor | Kempston / Fuller |
 |---|---|---|---|---|---|
-| Girar izquierda | **O** | 6 | 1 | 5 | ← |
-| Girar derecha | **P** | 7 | 2 | 8 | → |
-| Avanzar | **Q** | 9 | 4 | 7 | ↑ |
-| Retroceder | **A** | 8 | 3 | 6 | ↓ |
-| Disparar | **SPACE** | 0 | 5 | 0 | Fuego |
-| Cambiar arma | **M** | — | — | — | — |
-| Paso lateral izq. / der. | **Z** / **X** | — | — | — | — |
+| Turn left | **O** | 6 | 1 | 5 | ← |
+| Turn right | **P** | 7 | 2 | 8 | → |
+| Forward | **Q** | 9 | 4 | 7 | ↑ |
+| Back | **A** | 8 | 3 | 6 | ↓ |
+| Fire | **SPACE** | 0 | 5 | 0 | Fire |
+| Switch weapon | **M** | — | — | — | — |
+| Strafe left / right | **Z** / **X** | — | — | — | — |
 
-Las teclas del teclado están siempre activas junto al joystick elegido, y se pueden redefinir desde el menú.
+The keyboard keys always work alongside the selected joystick, and you can redefine them from the menu.
 
-## 🧠 Cómo funciona
+## 🧠 How it works
 
-### Del WAD a la cinta
+### From WAD to tape
 
 ![Pipeline](docs/img/pipeline.png)
 
-`tools/convert.py` lee `freedoom1.wad` y genera `src/assets.h`. El mapa vectorial se **rasteriza** a casillas de 64 unidades con un *flood fill* desde la posición del jugador, que cruza solo las líneas transitables; las puertas cerradas pasan a ser suelo.
+`tools/convert.py` reads `freedoom1.wad` and generates `src/assets.h`. The vector map is **rasterised** into 64-unit cells using a *flood fill* from the player start that only crosses passable lines; closed doors become floor.
 
-![Mapa](docs/img/map.png)
+![Map](docs/img/map.png)
 
-### Assets convertidos
+### Converted assets
 
 ![Assets](docs/img/assets.png)
 
-### Un frame, paso a paso
+### One frame, step by step
 
 ![Raycasting](docs/img/raycast.png)
 
-1. **Raycasting DDA** en ensamblador con código automodificable: un rayo por cada columna de 4 píxeles.
-2. **Columnas texturizadas** dibujadas por una rutina Z80 que trama cada téxel según su tono y la distancia, y remarca con una línea el borde superior e inferior de cada pared.
-3. **Color**: cada celda de 8×8 toma el color de la pared más cercana (techo, pared o suelo).
-4. **Sprites** con prueba de profundidad por columna, arma superpuesta con máscara, y volcado al vídeo.
+1. **DDA raycasting** in assembly with self-modifying code: one ray per 4-pixel column.
+2. **Textured columns** drawn by a Z80 routine that dithers each texel by its shade and distance, and outlines the top and bottom edge of every wall.
+3. **Colour**: each 8×8 cell takes the colour of what fills it (ceiling, the nearest wall, or floor).
+4. **Sprites** with a per-column depth test, the weapon overlaid with a mask, then the frame is copied to video memory.
 
-La altura de las paredes sale de una tabla precalculada (sin divisiones), y el tiempo se mide con una interrupción IM2 a 50 Hz, así que la velocidad de juego no depende de los fps.
+Wall heights come from a precalculated table (no divisions), and time is measured with a 50 Hz IM2 interrupt, so game speed does not depend on the frame rate.
 
-### Memoria
+### Memory
 
-![Memoria](docs/img/memory.png)
+![Memory](docs/img/memory.png)
 
-### Rendimiento
+### Performance
 
-En un Spectrum real el motor va a **unos 3 fotogramas por segundo** en las zonas abiertas (algo más en pasillos). Es lo que da de sí un Z80 a 3,5 MHz texturizando 8.192 píxeles por frame, y la lógica del juego compensa la velocidad usando el reloj de 50 Hz.
+On a real Spectrum the engine runs at **about 3 frames per second** in open areas (a little more in corridors). That is what a 3.5 MHz Z80 can do while texturing 8,192 pixels per frame, and the game logic makes up for it by running on the 50 Hz clock.
 
-## 📝 Novedades
+## 📝 Changelog
 
-- **v1.1**: mejor visualización sin perder velocidad. Tramado ordenado de 8 niveles, niebla por distancia que mantiene visibles las paredes lejanas, bordes marcados en las paredes, techo azul y suelo gris con degradado.
-- **v1.0**: primera versión jugable (E1M1).
+- **v1.1**: better visuals at the same speed. 8-level ordered dithering, distance fog that keeps far walls visible, outlined wall edges, blue ceiling and grey floor with gradients.
+- **v1.0**: first playable release (E1M1).
 
-## 🛠️ Compilar
+## 🛠️ Building
 
-Requisitos: [z88dk](https://github.com/z88dk/z88dk) (`zcc`, `z88dk-zx0`), Python 3 con Pillow y `freedoom1.wad` (incluido en la [versión de Freedoom](https://github.com/freedoom/freedoom/releases)).
+Requirements: [z88dk](https://github.com/z88dk/z88dk) (`zcc`, `z88dk-zx0`), Python 3 with Pillow, and `freedoom1.wad` (included in the [Freedoom release](https://github.com/freedoom/freedoom/releases)).
 
 ```sh
-make WAD=/ruta/a/freedoom1.wad   # genera build/zxdoom.tap, .tzx y .z80
-make test                         # prueba automática sin pantalla y capturas en build/shots
+make WAD=/path/to/freedoom1.wad   # builds build/zxdoom.tap, .tzx and .z80
+make test                          # headless automated test, screenshots in build/shots
 ```
 
-El repositorio ya incluye `src/assets.h` generado, así que basta con z88dk para recompilar el motor.
+The repository already includes the generated `src/assets.h`, so z88dk alone is enough to rebuild the engine.
 
 ```
-src/main.c          motor: raycaster, sprites, IA, HUD, menú, fuego (C + Z80 inline)
-src/assets.h        datos generados desde Freedoom
-tools/convert.py    conversor WAD -> Spectrum
-tools/mapconv.py    rasterizador de mapas Doom a rejilla
-tools/title.py      pantalla de carga original (.SCR)
-tools/font.py       fuente 8x8 propia
-tools/mkformats.py  genera TZX y Z80 a partir del TAP
-tools/emu.py        arnés de pruebas Z80 sin pantalla (perfilado y capturas)
-tools/docs_images.py figuras de este README
+src/main.c           engine: raycaster, sprites, AI, HUD, menu, fire (C + inline Z80)
+src/assets.h         data generated from Freedoom
+tools/convert.py     WAD -> Spectrum converter
+tools/mapconv.py     Doom map to grid rasteriser
+tools/title.py       original loading screen (.SCR)
+tools/font.py        custom 8x8 font
+tools/mkformats.py   builds TZX and Z80 from the TAP
+tools/emu.py         headless Z80 test harness (profiling and screenshots)
+tools/docs_images.py figures for this README
 ```
 
-## 💛 Apoya el proyecto
+## 💛 Support the project
 
-Si te ha gustado ZX DOOM y quieres que siga creciendo (más niveles, más enemigos, música AY…), puedes invitarme a un café:
+If you enjoyed ZX DOOM and want to see it grow (more levels, more enemies, AY music…), you can buy me a coffee:
 
 <div align="center">
 
-[![Dona con PayPal](https://img.shields.io/badge/Dona%20con-PayPal-00457C?style=for-the-badge&logo=paypal)](https://paypal.me/plastikelectrik)
+[![Donate with PayPal](https://img.shields.io/badge/Donate%20with-PayPal-00457C?style=for-the-badge&logo=paypal)](https://paypal.me/plastikelectrik)
 
 **[paypal.me/plastikelectrik](https://paypal.me/plastikelectrik)**
 
 </div>
 
-¡Gracias! Las estrellas ⭐ en GitHub y compartir el juego también ayudan muchísimo.
+Thank you! GitHub stars ⭐ and sharing the game help a lot too.
 
-## 📜 Licencias y créditos
+## 📜 Licences and credits
 
-- **Código de ZX DOOM**: © 2026 Plastikelectrik, bajo la **GNU GPL v3** ([LICENSE](LICENSE)).
-- **Mapa, texturas y sprites**: convertidos desde **[Freedoom](https://freedoom.github.io/)**, © los contribuidores de Freedoom, licencia BSD ([COPYING.freedoom](COPYING.freedoom)).
-- **Pantalla de título, logotipo "ZX DOOM" y fuente**: arte original creado para este proyecto.
-- Compilado con **[z88dk](https://github.com/z88dk/z88dk)**; la portada se comprime con ZX0 de Einar Saukas.
-- Inspirado por **DOOM** de id Software, cuyo código fuente se publicó bajo la GPL.
+- **ZX DOOM code**: © 2026 Plastikelectrik, under the **GNU GPL v3** ([LICENSE](LICENSE)).
+- **Map, textures and sprites**: converted from **[Freedoom](https://freedoom.github.io/)**, © the Freedoom contributors, BSD licence ([COPYING.freedoom](COPYING.freedoom)).
+- **Title screen, "ZX DOOM" lettering and font**: original artwork made for this project.
+- Built with **[z88dk](https://github.com/z88dk/z88dk)**; the title screen is compressed with ZX0 by Einar Saukas.
+- Inspired by id Software's **DOOM**, whose source code was released under the GPL.
 
-> DOOM es una marca registrada de id Software LLC / ZeniMax Media. ZX DOOM es un proyecto de aficionado sin ánimo de lucro, sin afiliación con id Software, ZeniMax ni Bethesda, y no usa ningún dato del juego comercial.
-
----
-
-## 🇬🇧 English
-
-**ZX DOOM** is a DOOM-style first-person shooter for the **ZX Spectrum 128K** (it also runs on 48K). It uses a brand new **Z80 raycasting engine** (C + hand-written assembly) and plays the first level (E1M1) of **[Freedoom](https://freedoom.github.io/)**, with textured walls, zombies, pistol and shotgun, a full colour HUD with the marine's face, an animated fire title menu, AY sound on 128K / beeper on 48K, and support for **Kempston, Sinclair 1 & 2, Cursor/Protek/AGF and Fuller** joysticks plus **redefinable keys**.
-
-**Load** `release/zxdoom.tap` (or `.tzx` / `.z80`) in any emulator or on real hardware. Default keys: **O/P** turn, **Q/A** move, **Z/X** strafe, **SPACE** fire, **M** switch weapon. Find the green exit switch!
-
-**Build** with `make WAD=path/to/freedoom1.wad` (needs z88dk and Python 3 + Pillow). Code is **GPL-3.0**; game data is converted from Freedoom (**BSD**). Expect around 3 frames per second on real hardware; game speed is driven by the 50 Hz interrupt.
-
-If you enjoy it, you can **[support the project on PayPal](https://paypal.me/plastikelectrik)**. Thank you!
+> DOOM is a registered trademark of id Software LLC / ZeniMax Media. ZX DOOM is a non-profit fan project, not affiliated with id Software, ZeniMax or Bethesda, and uses no data from the commercial game.
 
 <div align="center"><sub>Made with ❤️ and Z80 opcodes by Plastikelectrik · 2026</sub></div>
